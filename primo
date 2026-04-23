@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang='it'>
+
+<head>
+<title>Array e filtraggio dati</title>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+</head>
+
+<body>
+<h1>Array e filtraggio dati</h1>
+
+<header>
+<label for='universoScelta'>Scegli universo</label>
+<select id='universoScelta'></select>
+</header>
+
+<main>
+
+</main>
+
+<script src="data.js"></script>
+
+<script>
+
+const universi = personaggi.map(personaggio => personaggio.universo);
+
+universi.forEach(item => {
+document.write(`<p>${item}</p>`)
+})
+
+let universiUnici = new Set(universi);
+
+document.write("<h2>Universi univoci</h2>")
+
+universiUnici.forEach(item => {
+document.write(`<p>${item}</p>`)
+})
+
+universiUnici = [...new Set(universiUnici)];
+
+const select = document.querySelector('select');
+
+universiUnici.forEach(item => {
+select.innerHTML += `<option>${item}</option>`;
+})
+
+</script>
+
+</body>
+</html>
